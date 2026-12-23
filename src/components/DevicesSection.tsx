@@ -1,4 +1,11 @@
-import { Clock, Laptop, MessageCircle, Smartphone, Tv, TvMinimalPlay } from 'lucide-react';
+import {
+  Clock,
+  Laptop,
+  Settings2,
+  Smartphone,
+  Tv,
+  TvMinimalPlay,
+} from 'lucide-react';
 import {
   CAPYPLAY_CONFIG,
   DEVICE_OPTIONS,
@@ -37,7 +44,7 @@ export function DevicesSection({ selectedDeviceId, onSelectDevice }: DevicesSect
             </h2>
             <p className="mt-2 font-sans text-[14px] leading-[1.5] text-[#94A3B8] md:text-[16px]">
               Selecione seu aparelho para ver como funciona. Se precisar de ajuda na instalação, a
-              nossa equipe orienta passo a passo pelo WhatsApp.
+              nossa equipe orienta passo a passo.
             </p>
 
             <div
@@ -89,7 +96,7 @@ export function DevicesSection({ selectedDeviceId, onSelectDevice }: DevicesSect
 
           <div className="lg:col-span-7">
             <div className="flex h-full flex-col justify-between rounded-[12px] border border-[#242B42] bg-[#161B2E] p-6 sm:p-8">
-              <div>
+              <div key={activeDevice.id} className="animate-content-swap">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="font-display text-[18px] leading-[1.3] font-semibold text-white md:text-[20px]">
                     {activeDevice.headline}
@@ -113,13 +120,13 @@ export function DevicesSection({ selectedDeviceId, onSelectDevice }: DevicesSect
                   rel="noopener noreferrer"
                   className="btn-capy-secondary shrink-0"
                 >
-                  <MessageCircle
+                  <Settings2
                     size={18}
                     strokeWidth={2}
                     aria-hidden="true"
                     className="text-[#00F5D4]"
                   />
-                  <span>Configurar no WhatsApp</span>
+                  <span>Configurar</span>
                 </a>
               </div>
             </div>

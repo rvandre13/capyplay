@@ -1,9 +1,10 @@
-import { Check, MessageCircle, Play, Radio } from 'lucide-react';
+import { Check, Clock, Play, Radio } from 'lucide-react';
 import {
   CAPYPLAY_CONFIG,
   EXPERIENCE_MODES,
   type ExperienceModeId,
 } from '../config/capyplay';
+import { scrollToSection } from '../utils/scroll';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 interface HeroStageProps {
@@ -12,8 +13,8 @@ interface HeroStageProps {
 }
 
 const TRUST_BULLETS = [
-  'Vendas e suporte humano direto no WhatsApp',
-  '6 horas de teste grátis antes de pagar',
+  '6 horas de teste grátis antes de pagar a assinatura',
+  'Sem fidelidade e sem cartão cadastrado',
   'Smart TV, TV Box, Fire TV e celular',
 ] as const;
 
@@ -22,11 +23,11 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
     EXPERIENCE_MODES.find((mode) => mode.id === activeModeId) ?? EXPERIENCE_MODES[0];
 
   const primaryTrialUrl = buildWhatsAppLink(
-    `Olá! Quero pedir um teste grátis da ${CAPYPLAY_CONFIG.brandName} para conhecer ${activeMode.whatsappContext}.`,
+    `Olá! Quero pedir o teste grátis de ${CAPYPLAY_CONFIG.trialHours} horas da ${CAPYPLAY_CONFIG.brandName} para conhecer ${activeMode.whatsappContext}.`,
   );
 
   const modeDetailsUrl = buildWhatsAppLink(
-    `Olá! Vi o site da ${CAPYPLAY_CONFIG.brandName} e quero pedir um teste de ${activeMode.whatsappContext}.`,
+    `Olá! Vi o site da ${CAPYPLAY_CONFIG.brandName} e quero pedir o teste de ${CAPYPLAY_CONFIG.trialHours} horas para ${activeMode.whatsappContext}.`,
   );
 
   return (
@@ -34,6 +35,11 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-4 pt-8 pb-12 sm:px-6 md:pt-12 md:pb-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-20">
         {/* Coluna editorial — hierarquia e conversão direta */}
         <div className="lg:col-span-5">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#00F5D4]/45 bg-[#161B2E] px-3.5 py-1.5 font-sans text-[13px] font-medium text-[#00F5D4]">
+            <Clock size={15} strokeWidth={2} aria-hidden="true" />
+            <span>{CAPYPLAY_CONFIG.trialHours}&nbsp;horas de teste grátis antes de pagar</span>
+          </div>
+
           <h1 className="font-display text-[32px] leading-[1.15] font-bold tracking-[-0.02em] text-white md:text-[48px]">
             {CAPYPLAY_CONFIG.heroTitle}
           </h1>
@@ -49,12 +55,15 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
               rel="noopener noreferrer"
               className="btn-capy-primary"
             >
-              <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Pedir teste no WhatsApp</span>
+              <Play size={16} strokeWidth={2} aria-hidden="true" />
+              <span>Testar {CAPYPLAY_CONFIG.trialHours} horas grátis</span>
             </a>
 
-            <a href="#planos" className="btn-capy-secondary">
-              <Play size={18} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />
+            <a
+              href="#planos"
+              onClick={(event) => scrollToSection(event, '#planos')}
+              className="btn-capy-secondary"
+            >
               <span>Ver planos</span>
             </a>
           </div>
@@ -74,12 +83,15 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
           </ul>
         </div>
 
-        {/* Coluna destaque — Palco Interativo Modo Sofá CapyPlay (limpo e direto, sem descrições extras) */}
+        {/* Coluna destaque — Palco Interativo Modo Sofá CapyPlay com animação suave nas trocas */}
         <div className="animate-stage-in lg:col-span-7">
           <div className="overflow-hidden rounded-[16px] border border-[#242B42] bg-[#161B2E]">
             {/* Cabeçalho de status do sinal */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#242B42] px-4 py-3 sm:px-6">
-              <div className="inline-flex items-center gap-2 text-[12px] font-medium text-[#00F5D4]">
+              <div
+                key={`badge-${activeMode.id}`}
+                className="animate-content-swap inline-flex items-center gap-2 text-[12px] font-medium text-[#00F5D4]"
+              >
                 <Radio size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{activeMode.signalBadge}</span>
               </div>
@@ -88,21 +100,21 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
               </span>
             </div>
 
-            {/* Palco central com mascote oficial + título direto */}
+            {/* Palco central com mascote oficial animado na troca */}
             <div className="grid grid-cols-1 items-center gap-6 bg-[#0B0D17] p-6 sm:grid-cols-12 sm:p-8">
-              <div className="flex items-center justify-center sm:col-span-6">
+              <div className="flex min-h-[220px] items-center justify-center sm:col-span-6 sm:min-h-[260px]">
                 <img
-                  key={activeMode.id}
+                  key={`mascot-${activeMode.id}`}
                   src={activeMode.mascotSrc}
                   alt={activeMode.mascotAlt}
                   width={activeMode.mascotWidth}
                   height={activeMode.mascotHeight}
                   fetchPriority="high"
-                  className="h-auto max-h-[250px] w-full max-w-[300px] object-contain sm:max-h-[290px] sm:max-w-[340px]"
+                  className="animate-mascot-swap h-auto max-h-[250px] w-full max-w-[300px] object-contain sm:max-h-[290px] sm:max-w-[340px]"
                 />
               </div>
 
-              <div className="min-w-0 sm:col-span-6">
+              <div key={`copy-${activeMode.id}`} className="animate-content-swap min-w-0 sm:col-span-6">
                 <h2 className="font-display text-[20px] leading-[1.25] font-bold text-white md:text-[24px]">
                   {activeMode.title}
                 </h2>
@@ -114,14 +126,14 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
                     rel="noopener noreferrer"
                     className="inline-flex w-fit items-center gap-2 font-sans text-[14px] font-medium text-[#00F5D4] underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
-                    <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
-                    <span>Pedir teste de {activeMode.tabLabel.toLowerCase()}</span>
+                    <Play size={15} strokeWidth={2} aria-hidden="true" />
+                    <span>Testar {activeMode.tabLabel.toLowerCase()} grátis</span>
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Alternador de modos acoplado (limpo, sem subdescrições repetidas) */}
+            {/* Alternador de modos acoplado */}
             <div
               role="tablist"
               aria-label="Escolha o que você mais gosta de assistir"
@@ -149,7 +161,7 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
                         );
                       }
                     }}
-                    className={`flex min-h-[52px] cursor-pointer items-center justify-between gap-2 px-4 py-3 text-left transition-colors focus-visible:outline-offset-[-2px] ${
+                    className={`relative flex min-h-[52px] cursor-pointer items-center justify-between gap-2 px-4 py-3 text-left transition-colors focus-visible:outline-offset-[-2px] ${
                       isSelected
                         ? 'bg-[#161B2E] text-white'
                         : 'bg-[#0B0D17] text-[#94A3B8] hover:bg-[#161B2E]/60 hover:text-white'
@@ -158,8 +170,14 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
                     <span className="font-display text-[15px] font-semibold">{mode.tabLabel}</span>
                     <span
                       aria-hidden="true"
-                      className={`h-2 w-2 shrink-0 rounded-full ${
-                        isSelected ? 'bg-[#FF6600]' : 'bg-[#242B42]'
+                      className={`h-2 w-2 shrink-0 rounded-full transition-transform duration-200 ${
+                        isSelected ? 'scale-110 bg-[#FF6600]' : 'scale-100 bg-[#242B42]'
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#FF6600] transition-transform duration-250 ${
+                        isSelected ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
                   </button>

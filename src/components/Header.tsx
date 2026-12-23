@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { Menu, Play, X } from 'lucide-react';
 import { CAPYPLAY_CONFIG } from '../config/capyplay';
+import { scrollToSection } from '../utils/scroll';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 import { CapyLogo } from './CapyLogo';
 
 const NAV_ITEMS = [
-  { href: '#experiencia', label: 'Experiência' },
   { href: '#planos', label: 'Planos' },
   { href: '#aparelhos', label: 'Aparelhos' },
   { href: '#duvidas', label: 'Dúvidas' },
@@ -13,10 +13,10 @@ const NAV_ITEMS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('#experiencia');
+  const [activeSection, setActiveSection] = useState<string>('#planos');
 
   useEffect(() => {
-    const sectionIds = ['experiencia', 'planos', 'aparelhos', 'duvidas'];
+    const sectionIds = ['planos', 'aparelhos', 'duvidas'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -48,8 +48,8 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const headerWhatsappUrl = buildWhatsAppLink(
-    `Olá! Vim pelo site da ${CAPYPLAY_CONFIG.brandName} e quero conhecer os planos.`,
+  const headerTrialUrl = buildWhatsAppLink(
+    `Olá! Vim pelo site da ${CAPYPLAY_CONFIG.brandName} e quero começar com as ${CAPYPLAY_CONFIG.trialHours} horas de teste grátis.`,
   );
 
   return (
@@ -64,6 +64,7 @@ export function Header() {
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#topo"
+          onClick={(event) => scrollToSection(event, '#topo')}
           aria-label="CapyPlay — Voltar ao início"
           className="rounded-lg pr-2 transition-opacity hover:opacity-90"
         >
@@ -77,6 +78,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
+                onClick={(event) => scrollToSection(event, item.href)}
                 aria-current={isCurrent ? 'location' : undefined}
                 className={`font-sans text-[15px] font-medium transition-colors ${
                   isCurrent ? 'text-[#FF6600]' : 'text-[#94A3B8] hover:text-white'
@@ -90,13 +92,13 @@ export function Header() {
 
         <div className="hidden md:block">
           <a
-            href={headerWhatsappUrl}
+            href={headerTrialUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-capy-primary"
           >
-            <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-            <span>Chamar no WhatsApp</span>
+            <Play size={16} strokeWidth={2} aria-hidden="true" />
+            <span>Testar {CAPYPLAY_CONFIG.trialHours}h grátis</span>
           </a>
         </div>
 
@@ -119,14 +121,17 @@ export function Header() {
       {menuOpen ? (
         <div
           id="menu-navegacao-mobile"
-          className="border-t border-[#242B42] bg-[#161B2E] px-4 py-4 md:hidden"
+          className="animate-content-swap border-t border-[#242B42] bg-[#161B2E] px-4 py-4 md:hidden"
         >
           <nav aria-label="Menu móvel" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => {
+                  setMenuOpen(false);
+                  scrollToSection(event, item.href);
+                }}
                 className="rounded-lg px-3 py-3 font-sans text-base font-medium text-white transition-colors hover:bg-[#0B0D17] hover:text-[#FF6600]"
               >
                 {item.label}
@@ -135,14 +140,14 @@ export function Header() {
           </nav>
           <div className="mt-4 border-t border-[#242B42] pt-4">
             <a
-              href={headerWhatsappUrl}
+              href={headerTrialUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
               className="btn-capy-primary w-full"
             >
-              <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Chamar no WhatsApp</span>
+              <Play size={16} strokeWidth={2} aria-hidden="true" />
+              <span>Testar {CAPYPLAY_CONFIG.trialHours}h grátis</span>
             </a>
           </div>
         </div>

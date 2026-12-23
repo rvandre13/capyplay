@@ -1,10 +1,11 @@
 import { Layers, MessageCircle, Tv } from 'lucide-react';
 import { CAPYPLAY_CONFIG } from '../config/capyplay';
+import { scrollToSection } from '../utils/scroll';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 export function MobileBottomBar() {
   const quickWhatsappUrl = buildWhatsAppLink(
-    `Olá! Vim pelo site da ${CAPYPLAY_CONFIG.brandName} no celular e quero saber sobre os planos e teste grátis.`,
+    `Olá! Vim pelo site da ${CAPYPLAY_CONFIG.brandName} no celular e quero testar por ${CAPYPLAY_CONFIG.trialHours} horas grátis.`,
   );
 
   return (
@@ -15,6 +16,7 @@ export function MobileBottomBar() {
       <div className="mx-auto flex h-[64px] max-w-[1440px] items-center justify-between gap-3 px-4">
         <a
           href="#planos"
+          onClick={(event) => scrollToSection(event, '#planos')}
           className="inline-flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2 font-sans text-[12px] font-medium text-[#94A3B8] transition-colors hover:text-white"
         >
           <Layers size={20} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />
@@ -23,6 +25,7 @@ export function MobileBottomBar() {
 
         <a
           href="#aparelhos"
+          onClick={(event) => scrollToSection(event, '#aparelhos')}
           className="inline-flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-2 font-sans text-[12px] font-medium text-[#94A3B8] transition-colors hover:text-white"
         >
           <Tv size={20} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />

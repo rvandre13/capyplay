@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ChevronDown, MessageCircle, Play } from 'lucide-react';
+import { ChevronDown, HelpCircle, MessageCircle, Play } from 'lucide-react';
 import { CAPYPLAY_CONFIG, FAQ_ENTRIES } from '../config/capyplay';
+import { scrollToSection } from '../utils/scroll';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 export function FaqAndClosing() {
@@ -11,7 +12,7 @@ export function FaqAndClosing() {
   );
 
   const closingTrialUrl = buildWhatsAppLink(
-    `Olá! Quero falar com o atendimento da ${CAPYPLAY_CONFIG.brandName} para testar e conhecer os planos.`,
+    `Olá! Quero falar com o atendimento da ${CAPYPLAY_CONFIG.brandName} para testar por ${CAPYPLAY_CONFIG.trialHours} horas grátis e conhecer os planos.`,
   );
 
   return (
@@ -23,7 +24,7 @@ export function FaqAndClosing() {
               Dúvidas frequentes
             </h2>
             <p className="mt-2 font-sans text-[14px] leading-[1.5] text-[#94A3B8] md:text-[16px]">
-              Tudo explicado com transparência antes de você mandar mensagem.
+              Tudo explicado com transparência antes de você começar seu teste.
             </p>
             <div className="mt-6 border-t border-[#242B42] pt-6">
               <p className="font-sans text-[14px] text-[#94A3B8]">
@@ -35,8 +36,8 @@ export function FaqAndClosing() {
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#00F5D4] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
-                <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
-                <span>Perguntar direto no WhatsApp</span>
+                <HelpCircle size={16} strokeWidth={2} aria-hidden="true" />
+                <span>Tirar outra dúvida</span>
               </a>
             </div>
           </div>
@@ -74,7 +75,7 @@ export function FaqAndClosing() {
                       id={panelId}
                       role="region"
                       aria-labelledby={triggerId}
-                      className="pb-5 pr-8 font-sans text-[14px] leading-[1.5] text-[#94A3B8] md:text-[16px]"
+                      className="animate-content-swap pb-5 pr-8 font-sans text-[14px] leading-[1.5] text-[#94A3B8] md:text-[16px]"
                     >
                       {item.answer}
                     </div>
@@ -101,11 +102,13 @@ export function FaqAndClosing() {
 
             <div className="lg:col-span-8">
               <h2 className="font-display text-[20px] leading-[1.25] font-bold text-white md:text-[24px]">
-                Atendimento humano do teste ao suporte diário
+                Atendimento humano do teste de {CAPYPLAY_CONFIG.trialHours}&nbsp;horas ao suporte
+                diário
               </h2>
               <p className="mt-3 max-w-[54ch] font-sans text-[14px] leading-[1.5] text-[#94A3B8] md:text-[16px]">
-                Nada de formulário comprido ou espera sem resposta. Chame a equipe da CapyPlay no
-                WhatsApp, tire suas dúvidas e comece a assistir ainda hoje.
+                Nada de formulário comprido ou espera sem resposta. Fale com a equipe da CapyPlay
+                no WhatsApp, peça suas {CAPYPLAY_CONFIG.trialHours}&nbsp;horas grátis e comece a
+                assistir hoje mesmo.
               </p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -116,10 +119,14 @@ export function FaqAndClosing() {
                   className="btn-capy-primary"
                 >
                   <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
-                  <span>Falar no WhatsApp agora</span>
+                  <span>Falar no WhatsApp</span>
                 </a>
 
-                <a href="#planos" className="btn-capy-secondary">
+                <a
+                  href="#planos"
+                  onClick={(event) => scrollToSection(event, '#planos')}
+                  className="btn-capy-secondary"
+                >
                   <Play size={18} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />
                   <span>Rever planos</span>
                 </a>

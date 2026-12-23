@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { DevicesSection } from './components/DevicesSection';
-import { ExperienceSection } from './components/ExperienceSection';
 import { FaqAndClosing } from './components/FaqAndClosing';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -54,8 +53,6 @@ export default function App() {
 
       <main id="conteudo-principal">
         <HeroStage activeModeId={activeModeId} onSelectMode={setActiveModeId} />
-
-        <ExperienceSection activeModeId={activeModeId} onSelectMode={setActiveModeId} />
 
         <PlansSection billingCycleId={billingCycleId} onSelectCycle={setBillingCycleId} />
 

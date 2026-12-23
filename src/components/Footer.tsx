@@ -1,4 +1,5 @@
 import { CAPYPLAY_CONFIG } from '../config/capyplay';
+import { scrollToSection } from '../utils/scroll';
 import { CapyLogo } from './CapyLogo';
 
 export function Footer() {
@@ -14,16 +15,25 @@ export function Footer() {
           </div>
 
           <nav aria-label="Links do rodapé" className="flex flex-wrap gap-6 font-sans text-[14px]">
-            <a href="#experiencia" className="text-[#94A3B8] transition-colors hover:text-white">
-              Experiência
-            </a>
-            <a href="#planos" className="text-[#94A3B8] transition-colors hover:text-white">
+            <a
+              href="#planos"
+              onClick={(event) => scrollToSection(event, '#planos')}
+              className="text-[#94A3B8] transition-colors hover:text-white"
+            >
               Planos
             </a>
-            <a href="#aparelhos" className="text-[#94A3B8] transition-colors hover:text-white">
+            <a
+              href="#aparelhos"
+              onClick={(event) => scrollToSection(event, '#aparelhos')}
+              className="text-[#94A3B8] transition-colors hover:text-white"
+            >
               Aparelhos
             </a>
-            <a href="#duvidas" className="text-[#94A3B8] transition-colors hover:text-white">
+            <a
+              href="#duvidas"
+              onClick={(event) => scrollToSection(event, '#duvidas')}
+              className="text-[#94A3B8] transition-colors hover:text-white"
+            >
               Dúvidas
             </a>
           </nav>
@@ -34,7 +44,7 @@ export function Footer() {
             © 2026 <span translate="no">{CAPYPLAY_CONFIG.brandName}</span>. Todos os direitos
             reservados.
           </p>
-          <p>WhatsApp oficial: {CAPYPLAY_CONFIG.whatsappDisplay}</p>
+          <p>Atendimento: {CAPYPLAY_CONFIG.whatsappDisplay}</p>
         </div>
       </div>
     </footer>
