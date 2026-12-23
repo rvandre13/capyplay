@@ -72,7 +72,7 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
           </div>
         </div>
 
-        {/* Destaque principal do teste de 6 horas grátis antes do pagamento */}
+        {/* Destaque principal do teste de 4 horas grátis antes do pagamento */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[12px] border-[1.5px] border-[#00F5D4]/55 bg-[#161B2E] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-start gap-3.5">
             <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00F5D4]/40 bg-[#0B0D17] text-[#00F5D4]">

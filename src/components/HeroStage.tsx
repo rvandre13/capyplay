@@ -13,7 +13,7 @@ interface HeroStageProps {
 }
 
 const TRUST_BULLETS = [
-  '6 horas de teste grátis antes de pagar a assinatura',
+  `${CAPYPLAY_CONFIG.trialHours} horas de teste grátis antes de pagar a assinatura`,
   'Sem fidelidade e sem cartão cadastrado',
   'Smart TV, TV Box, Fire TV e celular',
 ] as const;

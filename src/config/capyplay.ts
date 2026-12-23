@@ -57,14 +57,14 @@ export const CAPYPLAY_CONFIG = {
   whatsappNumber: '5577981320072',
   whatsappDisplay: '(77) 98132-0072',
   supportSchedule: 'Atendimento humano todos os dias, das 8h às 23h',
-  trialHours: 6,
+  trialHours: 4,
   heroTitle: 'TV ao vivo, filmes e séries no ritmo tranquilo do seu sofá',
   heroSubtitle:
-    'Sinal estável para assistir na Smart TV, TV Box ou celular sem travamentos. Experimente por 6 horas grátis antes de pagar e ative em minutos.',
+    'Sinal estável para assistir na Smart TV, TV Box ou celular sem travamentos. Experimente por 4 horas grátis antes de pagar e ative em minutos.',
 } as const;
 
 export const ALL_PLANS_INCLUDED = [
-  '6 horas de teste grátis antes de pagar',
+  '4 horas de teste grátis antes de pagar',
   'Acesso total à plataforma',
   'Todos os canais de TV ao vivo',
   'Catálogo completo de filmes e séries',
@@ -113,7 +113,7 @@ export const PLANS: readonly PlanItem[] = [
     includedScreens: 1,
     features: [
       '1 tela simultânea',
-      '6 horas de teste grátis antes do pagamento',
+      '4 horas de teste grátis antes do pagamento',
       'Todos os canais de TV, filmes e séries liberados',
       'Sem fidelidade e com suporte humano',
     ],
@@ -127,7 +127,7 @@ export const PLANS: readonly PlanItem[] = [
     recommended: true,
     features: [
       '2 telas simultâneas com desconto multi-tela',
-      '6 horas de teste grátis antes do pagamento',
+      '4 horas de teste grátis antes do pagamento',
       'Todos os canais de TV, filmes e séries liberados',
       'Sem fidelidade e com suporte humano',
     ],
@@ -140,7 +140,7 @@ export const PLANS: readonly PlanItem[] = [
     includedScreens: 3,
     features: [
       '3 telas simultâneas com desconto multi-tela',
-      '6 horas de teste grátis antes do pagamento',
+      '4 horas de teste grátis antes do pagamento',
       'Todos os canais de TV, filmes e séries liberados',
       'Sem fidelidade e com suporte humano',
     ],
@@ -153,7 +153,7 @@ export const PLANS: readonly PlanItem[] = [
     includedScreens: 4,
     features: [
       '4 telas simultâneas com o melhor valor por tela',
-      '6 horas de teste grátis antes do pagamento',
+      '4 horas de teste grátis antes do pagamento',
       'Todos os canais de TV, filmes e séries liberados',
       'Sem fidelidade e com suporte humano',
     ],
@@ -238,7 +238,7 @@ export const DEVICE_OPTIONS: readonly DeviceOption[] = [
 export const ONBOARDING_STEPS = [
   {
     number: 1,
-    title: 'Escolha o plano ou peça seu teste de 6 horas',
+    title: 'Escolha o plano ou peça seu teste de 4 horas',
     description:
       'Clique em qualquer botão da página para abrir o atendimento já com o plano ou aparelho selecionado.',
   },
@@ -246,11 +246,11 @@ export const ONBOARDING_STEPS = [
     number: 2,
     title: 'Receba os dados por WhatsApp com orientação',
     description:
-      'Nossa equipe envia seu acesso de teste por 6 horas e acompanha a configuração na sua Smart TV, TV Box, celular ou computador.',
+      'Nossa equipe envia seu acesso de teste por 4 horas e acompanha a configuração na sua Smart TV, TV Box, celular ou computador.',
   },
   {
     number: 3,
-    title: 'Teste por 6 horas e dê o play sem compromisso',
+    title: 'Teste por 4 horas e dê o play sem compromisso',
     description:
       'Confira canais ao vivo, filmes e séries na sua tela antes de pagar. Gostou? É só confirmar a assinatura.',
   },
@@ -261,7 +261,7 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     id: 'como-comprar',
     question: 'Como funciona a assinatura e o suporte?',
     answer:
-      'Todo o atendimento, envio dos dados de acesso e suporte acontecem diretamente pelo nosso WhatsApp oficial. Você escolhe a quantidade de telas e o período aqui no site, testa por 6 horas grátis e só faz o pagamento se aprovar.',
+      'Todo o atendimento, envio dos dados de acesso e suporte acontecem diretamente pelo nosso WhatsApp oficial. Você escolhe a quantidade de telas e o período aqui no site, testa por 4 horas grátis e só faz o pagamento se aprovar.',
   },
   {
     id: 'diferenca-planos',
@@ -271,9 +271,9 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
   },
   {
     id: 'teste-gratis',
-    question: 'Como funcionam as 6 horas de teste grátis antes de pagar?',
+    question: 'Como funcionam as 4 horas de teste grátis antes de pagar?',
     answer:
-      'Antes de fazer qualquer pagamento, você recebe um acesso temporário de 6 horas para conferir os canais, filmes e séries rodando na sua própria internet e no seu aparelho. Não pedimos cartão e só assina se gostar.',
+      'Antes de fazer qualquer pagamento, você recebe um acesso temporário de 4 horas para conferir os canais, filmes e séries rodando na sua própria internet e no seu aparelho. Não pedimos cartão e só assina se gostar.',
   },
   {
     id: 'internet-minima',
