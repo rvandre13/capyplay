@@ -1,0 +1,30 @@
+/* CapyPlay — Tokens Oficiais (capyplay_design_system.md) */
+:root {
+  /* Fundos e Superfícies */
+  --bg-dark: #0B0D17;
+  --bg-card: #161B2E;
+  --border-subtle: #242B42;
+
+  /* Cores da Marca e Acento */
+  --primary-orange: #FF6600;
+  --accent-coral: #FF9500;
+  --neon-cyan: #00F5D4;
+
+  /* Tipografia */
+  --white: #FFFFFF;
+  --text-muted: #94A3B8;
+
+  /* Espaçamento Base (Múltiplos de 4px/8px) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Raios de Borda */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}
