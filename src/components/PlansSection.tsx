@@ -1,4 +1,4 @@
-import { Check, Clock, Monitor, Play, Star } from 'lucide-react';
+import { Check, Clock, Info, Monitor, Play, Star } from 'lucide-react';
 import {
   ALL_PLANS_INCLUDED,
   BILLING_CYCLES,
@@ -72,31 +72,56 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
           </div>
         </div>
 
-        {/* Destaque principal do teste de 4 horas grátis antes do pagamento */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[12px] border-[1.5px] border-[#00F5D4]/55 bg-[#161B2E] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-start gap-3.5">
-            <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00F5D4]/40 bg-[#0B0D17] text-[#00F5D4]">
-              <Clock size={20} strokeWidth={2} aria-hidden="true" />
+        {/* Destaques transparentes: teste de 4 horas grátis + taxa única do app na 1ª compra */}
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-[12px] border-[1.5px] border-[#00F5D4]/55 bg-[#161B2E] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+            <div className="flex items-start gap-3.5">
+              <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00F5D4]/40 bg-[#0B0D17] text-[#00F5D4]">
+                <Clock size={20} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-display text-[16px] leading-[1.3] font-bold text-white md:text-[18px]">
+                  {CAPYPLAY_CONFIG.trialHours}&nbsp;horas de teste grátis antes de fazer o pagamento
+                </p>
+                <p className="mt-1 font-sans text-[14px] leading-[1.45] text-[#94A3B8]">
+                  Experimente todos os canais, filmes e séries na sua tela sem cartão cadastrado —
+                  você só paga a assinatura depois de aprovar.
+                </p>
+              </div>
+            </div>
+            <a
+              href={trialWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-capy-secondary shrink-0"
+            >
+              <Play size={16} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />
+              <span>Testar {CAPYPLAY_CONFIG.trialHours}h grátis</span>
+            </a>
+          </div>
+
+          <div className="flex items-start gap-3.5 rounded-[12px] border-[1.5px] border-[#FF9500]/55 bg-[#161B2E] px-5 py-4 sm:px-6">
+            <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FF9500]/45 bg-[#0B0D17] text-[#FF9500]">
+              <Info size={20} strokeWidth={2} aria-hidden="true" />
             </span>
             <div>
               <p className="font-display text-[16px] leading-[1.3] font-bold text-white md:text-[18px]">
-                {CAPYPLAY_CONFIG.trialHours}&nbsp;horas de teste grátis antes de fazer o pagamento
+                Taxa única do app na 1ª compra:{' '}
+                <span className="text-[#FF9500] tabular-nums">
+                  {formatBRL(CAPYPLAY_CONFIG.appActivationFee)}
+                </span>
               </p>
               <p className="mt-1 font-sans text-[14px] leading-[1.45] text-[#94A3B8]">
-                Experimente todos os canais, filmes e séries na sua tela sem cartão cadastrado —
-                você só paga a assinatura depois de aprovar.
+                Na primeira compra é cobrada a taxa única de{' '}
+                <strong className="font-medium text-white tabular-nums">
+                  {formatBRL(CAPYPLAY_CONFIG.appActivationFee)}
+                </strong>{' '}
+                do aplicativo + o valor do plano. Esse pagamento é feito{' '}
+                <strong className="font-medium text-white">apenas na 1ª compra</strong> — a partir
+                daí você paga somente o valor do plano.
               </p>
             </div>
           </div>
-          <a
-            href={trialWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-capy-secondary shrink-0"
-          >
-            <Play size={16} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />
-            <span>Testar {CAPYPLAY_CONFIG.trialHours}h grátis</span>
-          </a>
         </div>
 
         {/* Garantia unificada de acesso total */}
@@ -123,10 +148,10 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
                 ? '1 tela simultânea'
                 : `${plan.includedScreens} telas simultâneas`;
 
-            const periodSummary =
+            const renewalLabel =
               activeCycle.months === 1
-                ? `${formatBRL(pricing.monthlyEquivalent)}/mês`
-                : `${formatBRL(pricing.monthlyEquivalent)}/mês (total de ${formatBRL(pricing.totalPrice)} a cada ${activeCycle.shortPeriod})`;
+                ? `${formatBRL(pricing.totalPrice)}/mês`
+                : `${formatBRL(pricing.totalPrice)} a cada ${activeCycle.shortPeriod}`;
 
             const planWhatsappUrl = buildWhatsAppLink(
               [
@@ -134,7 +159,8 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
                 '',
                 `• Plano: ${plan.name} (${screensText})`,
                 `• Período: ${activeCycle.label}`,
-                `• Valor: ${periodSummary}`,
+                `• 1ª compra: ${formatBRL(pricing.firstPurchaseTotal)} (plano + taxa única de ${formatBRL(CAPYPLAY_CONFIG.appActivationFee)} do app)`,
+                `• Renovações seguintes: apenas ${renewalLabel}`,
                 '',
                 `Quero aproveitar as ${CAPYPLAY_CONFIG.trialHours} horas de teste grátis antes de fazer o pagamento da assinatura. Como recebo meus dados de acesso?`,
               ].join('\n'),
@@ -202,10 +228,10 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
 
                       <p className="mt-1.5 font-sans text-[12px] leading-[1.4] text-[#94A3B8] tabular-nums">
                         {activeCycle.months === 1 ? (
-                          <>Pagamento mensal pré-pago</>
+                          <>Valor do plano mensal pré-pago</>
                         ) : (
                           <>
-                            Total de {formatBRL(pricing.totalPrice)} ({activeCycle.shortPeriod}) —
+                            Plano de {formatBRL(pricing.totalPrice)} ({activeCycle.shortPeriod}) —
                             economize{' '}
                             <span className="font-medium text-[#00F5D4]">
                               {formatBRL(pricing.savings)}
@@ -213,6 +239,23 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
                           </>
                         )}
                       </p>
+
+                      {/* Detalhamento claro da taxa única de R$ 10,00 apenas na 1ª compra */}
+                      <div className="mt-3 rounded-[8px] border border-[#242B42] bg-[#0B0D17] px-3 py-2 font-sans text-[12px] leading-[1.4] tabular-nums">
+                        <p className="font-medium text-white">
+                          1ª compra:{' '}
+                          <span className="text-[#FF9500]">
+                            {formatBRL(pricing.firstPurchaseTotal)}
+                          </span>{' '}
+                          <span className="font-normal text-[#94A3B8]">
+                            (+ {formatBRL(CAPYPLAY_CONFIG.appActivationFee)} taxa única do app)
+                          </span>
+                        </p>
+                        <p className="mt-0.5 text-[#94A3B8]">
+                          A partir daí, apenas{' '}
+                          <span className="font-medium text-white">{renewalLabel}</span>
+                        </p>
+                      </div>
                     </div>
                   </div>
 

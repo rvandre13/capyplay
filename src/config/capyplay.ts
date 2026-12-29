@@ -58,6 +58,7 @@ export const CAPYPLAY_CONFIG = {
   whatsappDisplay: '(77) 98132-0072',
   supportSchedule: 'Atendimento humano todos os dias, das 8h às 23h',
   trialHours: 4,
+  appActivationFee: 10,
   heroTitle: 'TV ao vivo, filmes e séries no ritmo tranquilo do seu sofá',
   heroSubtitle:
     'Sinal estável para assistir na Smart TV, TV Box ou celular sem travamentos. Experimente por 4 horas grátis antes de pagar e ative em minutos.',
@@ -264,6 +265,12 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
       'Todo o atendimento, envio dos dados de acesso e suporte acontecem diretamente pelo nosso WhatsApp oficial. Você escolhe a quantidade de telas e o período aqui no site, testa por 4 horas grátis e só faz o pagamento se aprovar.',
   },
   {
+    id: 'taxa-app',
+    question: 'Como funciona a taxa única de R$ 10,00 do aplicativo?',
+    answer:
+      'Na primeira compra é cobrada uma taxa única de R$ 10,00 do aplicativo somada ao valor do plano escolhido. Essa taxa é paga somente na primeira vez — nas renovações seguintes, você paga apenas o valor do plano.',
+  },
+  {
     id: 'diferenca-planos',
     question: 'Qual a diferença entre os planos Essencial, Plus, Família e Família Ultimate?',
     answer:
@@ -299,6 +306,7 @@ export interface PlanPricing {
   monthlyEquivalent: number;
   perScreenMonthly: number;
   totalPrice: number;
+  firstPurchaseTotal: number;
   savings: number;
   multiScreenDiscountPercent: number;
 }
@@ -307,6 +315,7 @@ export function computePlanPricing(plan: PlanItem, cycle: BillingCycle): PlanPri
   const fullCycleBeforeDiscount = roundMoney(plan.monthlyPrice * cycle.months);
   const monthlyEquivalent = roundMoney(plan.monthlyPrice * (1 - cycle.discountRate));
   const totalPrice = roundMoney(monthlyEquivalent * cycle.months);
+  const firstPurchaseTotal = roundMoney(totalPrice + CAPYPLAY_CONFIG.appActivationFee);
   const savings = roundMoney(Math.max(0, fullCycleBeforeDiscount - totalPrice));
   const perScreenMonthly = roundMoney(monthlyEquivalent / plan.includedScreens);
 
@@ -320,6 +329,7 @@ export function computePlanPricing(plan: PlanItem, cycle: BillingCycle): PlanPri
     monthlyEquivalent,
     perScreenMonthly,
     totalPrice,
+    firstPurchaseTotal,
     savings,
     multiScreenDiscountPercent,
   };
