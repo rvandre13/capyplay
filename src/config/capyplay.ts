@@ -268,7 +268,7 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     id: 'taxa-app',
     question: 'Como funciona a taxa única de R$ 10,00 do aplicativo?',
     answer:
-      'Na primeira compra é cobrada uma taxa única de R$ 10,00 do aplicativo somada ao valor do plano escolhido. Essa taxa é paga somente na primeira vez — nas renovações seguintes, você paga apenas o valor do plano.',
+      'A taxa única de R$ 10,00 do aplicativo é cobrada apenas na primeira compra para Smart TVs (LG, Samsung…) e Roku TV, somada ao valor do plano escolhido. Esse pagamento é feito somente na primeira vez — nas renovações seguintes você paga apenas o valor do plano. Nos demais aparelhos (Android TV, TV Box, Fire TV, celular e computador), não há essa taxa.',
   },
   {
     id: 'diferenca-planos',

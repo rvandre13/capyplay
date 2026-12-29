@@ -106,19 +106,16 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
             </span>
             <div>
               <p className="font-display text-[16px] leading-[1.3] font-bold text-white md:text-[18px]">
-                Taxa única do app na 1ª compra:{' '}
+                Taxa única do app (Smart TV e Roku TV):{' '}
                 <span className="text-[#FF9500] tabular-nums">
                   {formatBRL(CAPYPLAY_CONFIG.appActivationFee)}
                 </span>
               </p>
               <p className="mt-1 font-sans text-[14px] leading-[1.45] text-[#94A3B8]">
-                Na primeira compra é cobrada a taxa única de{' '}
-                <strong className="font-medium text-white tabular-nums">
-                  {formatBRL(CAPYPLAY_CONFIG.appActivationFee)}
-                </strong>{' '}
-                do aplicativo + o valor do plano. Esse pagamento é feito{' '}
-                <strong className="font-medium text-white">apenas na 1ª compra</strong> — a partir
-                daí você paga somente o valor do plano.
+                Cobrada <strong className="font-medium text-white">apenas na 1ª compra</strong> para{' '}
+                <strong className="font-medium text-white">Smart TV (LG, Samsung…) e Roku TV</strong>{' '}
+                ({formatBRL(CAPYPLAY_CONFIG.appActivationFee)} + valor do plano). A partir daí é
+                apenas o valor do plano; demais aparelhos não pagam essa taxa.
               </p>
             </div>
           </div>
@@ -159,8 +156,8 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
                 '',
                 `• Plano: ${plan.name} (${screensText})`,
                 `• Período: ${activeCycle.label}`,
-                `• 1ª compra: ${formatBRL(pricing.firstPurchaseTotal)} (plano + taxa única de ${formatBRL(CAPYPLAY_CONFIG.appActivationFee)} do app)`,
-                `• Renovações seguintes: apenas ${renewalLabel}`,
+                `• Valor do plano: ${renewalLabel}`,
+                `• Em Smart TV (LG, Samsung…) ou Roku TV: 1ª compra ${formatBRL(pricing.firstPurchaseTotal)} (+ taxa única de ${formatBRL(CAPYPLAY_CONFIG.appActivationFee)} do app; depois apenas ${renewalLabel})`,
                 '',
                 `Quero aproveitar as ${CAPYPLAY_CONFIG.trialHours} horas de teste grátis antes de fazer o pagamento da assinatura. Como recebo meus dados de acesso?`,
               ].join('\n'),
@@ -240,19 +237,19 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
                         )}
                       </p>
 
-                      {/* Detalhamento claro da taxa única de R$ 10,00 apenas na 1ª compra */}
+                      {/* Detalhamento claro da taxa única de R$ 10,00 apenas na 1ª compra em Smart TV / Roku TV */}
                       <div className="mt-3 rounded-[8px] border border-[#242B42] bg-[#0B0D17] px-3 py-2 font-sans text-[12px] leading-[1.4] tabular-nums">
                         <p className="font-medium text-white">
-                          1ª compra:{' '}
+                          1ª compra Smart TV / Roku TV:{' '}
                           <span className="text-[#FF9500]">
                             {formatBRL(pricing.firstPurchaseTotal)}
                           </span>{' '}
                           <span className="font-normal text-[#94A3B8]">
-                            (+ {formatBRL(CAPYPLAY_CONFIG.appActivationFee)} taxa única do app)
+                            (+ {formatBRL(CAPYPLAY_CONFIG.appActivationFee)} taxa única)
                           </span>
                         </p>
                         <p className="mt-0.5 text-[#94A3B8]">
-                          A partir daí, apenas{' '}
+                          Demais aparelhos e renovações:{' '}
                           <span className="font-medium text-white">{renewalLabel}</span>
                         </p>
                       </div>
