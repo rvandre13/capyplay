@@ -7,6 +7,7 @@ import {
   computePlanPricing,
   type BillingCycleId,
 } from '../config/capyplay';
+import { trackWhatsAppLead } from '../utils/tracking';
 import { buildWhatsAppLink, formatBRL } from '../utils/whatsapp';
 
 interface PlansSectionProps {
@@ -93,6 +94,7 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
               href={trialWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppLead({ placement: 'plans-trial-banner' })}
               className="btn-capy-secondary shrink-0"
             >
               <Play size={16} strokeWidth={2} aria-hidden="true" className="text-[#00F5D4]" />
@@ -278,6 +280,14 @@ export function PlansSection({ billingCycleId, onSelectCycle }: PlansSectionProp
                     href={planWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackWhatsAppLead({
+                        placement: 'plan-card',
+                        planName: plan.name,
+                        cycle: activeCycle.label,
+                        value: pricing.totalPrice,
+                      })
+                    }
                     className={
                       plan.recommended
                         ? 'btn-capy-primary w-full'

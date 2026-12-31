@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, HelpCircle, MessageCircle, Play } from 'lucide-react';
 import { CAPYPLAY_CONFIG, FAQ_ENTRIES } from '../config/capyplay';
 import { scrollToSection } from '../utils/scroll';
+import { trackWhatsAppLead } from '../utils/tracking';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 export function FaqAndClosing() {
@@ -34,6 +35,7 @@ export function FaqAndClosing() {
                 href={supportUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppLead({ placement: 'faq-support' })}
                 className="mt-3 inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[#00F5D4] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 <HelpCircle size={16} strokeWidth={2} aria-hidden="true" />
@@ -116,6 +118,7 @@ export function FaqAndClosing() {
                   href={closingTrialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppLead({ placement: 'closing-whatsapp' })}
                   className="btn-capy-primary"
                 >
                   <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />

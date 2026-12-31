@@ -1,4 +1,5 @@
 import { CAPYPLAY_CONFIG } from '../config/capyplay';
+import { getAttributionTag } from './tracking';
 
 const brlFormatter = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -12,5 +13,7 @@ export function formatBRL(value: number): string {
 }
 
 export function buildWhatsAppLink(message: string): string {
-  return `https://wa.me/${CAPYPLAY_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const attribution = getAttributionTag();
+  const fullMessage = attribution ? `${message}\n\n[Origem: ${attribution}]` : message;
+  return `https://wa.me/${CAPYPLAY_CONFIG.whatsappNumber}?text=${encodeURIComponent(fullMessage)}`;
 }

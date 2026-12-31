@@ -12,6 +12,7 @@ import {
   ONBOARDING_STEPS,
   type DeviceId,
 } from '../config/capyplay';
+import { trackWhatsAppLead } from '../utils/tracking';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 interface DevicesSectionProps {
@@ -118,6 +119,7 @@ export function DevicesSection({ selectedDeviceId, onSelectDevice }: DevicesSect
                   href={deviceSetupUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppLead({ placement: `device-setup-${activeDevice.id}` })}
                   className="btn-capy-secondary shrink-0"
                 >
                   <Settings2

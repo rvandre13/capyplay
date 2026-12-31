@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, Play, X } from 'lucide-react';
 import { CAPYPLAY_CONFIG } from '../config/capyplay';
 import { scrollToSection } from '../utils/scroll';
+import { trackWhatsAppLead } from '../utils/tracking';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 import { CapyLogo } from './CapyLogo';
 
@@ -95,6 +96,7 @@ export function Header() {
             href={headerTrialUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppLead({ placement: 'header-trial' })}
             className="btn-capy-primary"
           >
             <Play size={16} strokeWidth={2} aria-hidden="true" />
@@ -143,7 +145,10 @@ export function Header() {
               href={headerTrialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                trackWhatsAppLead({ placement: 'mobile-menu-trial' });
+              }}
               className="btn-capy-primary w-full"
             >
               <Play size={16} strokeWidth={2} aria-hidden="true" />

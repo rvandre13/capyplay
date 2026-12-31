@@ -1,6 +1,7 @@
 import { Layers, MessageCircle, Tv } from 'lucide-react';
 import { CAPYPLAY_CONFIG } from '../config/capyplay';
 import { scrollToSection } from '../utils/scroll';
+import { trackWhatsAppLead } from '../utils/tracking';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 export function MobileBottomBar() {
@@ -36,6 +37,7 @@ export function MobileBottomBar() {
           href={quickWhatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackWhatsAppLead({ placement: 'mobile-bottom-bar' })}
           className="btn-capy-primary flex-1 py-2.5 text-[13px]"
         >
           <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />

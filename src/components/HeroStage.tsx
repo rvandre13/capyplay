@@ -5,6 +5,7 @@ import {
   type ExperienceModeId,
 } from '../config/capyplay';
 import { scrollToSection } from '../utils/scroll';
+import { trackWhatsAppLead } from '../utils/tracking';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 interface HeroStageProps {
@@ -53,6 +54,7 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
               href={primaryTrialUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppLead({ placement: `hero-trial-${activeMode.id}` })}
               className="btn-capy-primary"
             >
               <Play size={16} strokeWidth={2} aria-hidden="true" />
@@ -124,6 +126,7 @@ export function HeroStage({ activeModeId, onSelectMode }: HeroStageProps) {
                     href={modeDetailsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppLead({ placement: `hero-stage-${activeMode.id}` })}
                     className="inline-flex w-fit items-center gap-2 font-sans text-[14px] font-medium text-[#00F5D4] underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     <Play size={15} strokeWidth={2} aria-hidden="true" />
